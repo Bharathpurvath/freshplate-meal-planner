@@ -2,6 +2,8 @@
 
 FreshPlate is a responsive kitchen companion for using ingredients already at home, keeping an eye on best-before dates, planning simple meals, and building a grocery list.
 
+**Live app:** [Open FreshPlate](https://bharathpurvath.github.io/freshplate-meal-planner/)
+
 ## What it does
 
 - Start with a small sample pantry and replace it with your own ingredients
