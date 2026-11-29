@@ -573,3 +573,34 @@ renderAll();
 
 
 
+
+window.AppAccount.init({
+  appId: "freshplate",
+  label: "pantry, meal plan, and shopping list",
+  storageKey: STORAGE_KEY,
+  readState: () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw === null ? null : JSON.parse(raw);
+    } catch { return null; }
+  },
+  hasLocalData: (value) => Boolean(value && (
+    (Array.isArray(value.pantry) && value.pantry.length) ||
+    (Array.isArray(value.shopping) && value.shopping.length) ||
+    (value.mealPlan && Object.keys(value.mealPlan).length)
+  )),
+  writeState: (value) => {
+    const next = {
+      pantry: Array.isArray(value?.pantry) ? value.pantry : [],
+      shopping: Array.isArray(value?.shopping) ? value.shopping : [],
+      mealPlan: value?.mealPlan && typeof value.mealPlan === "object" ? value.mealPlan : {}
+    };
+    state.pantry = next.pantry;
+    state.shopping = next.shopping;
+    state.mealPlan = next.mealPlan;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    renderAll();
+  },
+  headerSelector: ".top-actions",
+  beforeSelector: ".avatar"
+});
